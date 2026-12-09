@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edward (Minseok) Choi</title>
+  <meta name="description" content="Edward (Minseok) Choi, an electrical and computer engineering undergraduate at Seoul National University.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172630;
+      --muted: #475864;
+      --accent: #235964;
+      --rule: #d7e2e4;
+    }
+    body {
+      margin: 0;
+      background: #fbfcfd;
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: clamp(2.75rem, 9vw, 6.5rem) 1.5rem 3rem;
+    }
+    h1, h3 { font-family: Georgia, serif; }
+    h1 {
+      margin: 0 0 .5rem;
+      font-size: clamp(2.1rem, 6vw, 3.45rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+    .affiliation { margin: 0; color: var(--muted); }
+    section {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    h2 {
+      margin: 0 0 .55rem;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+    h3 {
+      margin: 0 0 .6rem;
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+    section p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Edward (Minseok) Choi</h1>
+      <p class="affiliation">Electrical and Computer Engineering undergraduate<br>Seoul National University</p>
+    </header>
+    <section aria-labelledby="interests">
+      <h2 id="interests">Research Interests</h2>
+      <p>Machine learning, computer vision, multimodal learning, reinforcement learning, and robotics. I am particularly interested in vision-language-action models, world models, and memory-augmented robot systems.</p>
+    </section>
+    <section aria-labelledby="thesis">
+      <h2 id="thesis">B.S. Thesis</h2>
+      <h3>Learned Resampling for Spatial Alignment in Vision-Language-Action Models</h3>
+      <p>I developed a learnable resampling module that replaces fixed bilinear downsampling to align 3D features with the internal visual representations of a robot policy. In LIBERO experiments with π₀.₅, the module improved average manipulation success over a 2D-only baseline and used less GPU memory while training faster than a prior spatial alignment approach.</p>
+    </section>
+  </main>
+</body>
+</html>

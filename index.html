@@ -10,26 +10,53 @@
 </style>
 </head><body>
 <a class="skip" href="#profile">Skip to profile</a>
-<nav aria-label="Main navigation"><div class="wrap nav"><a class="brand" href="#profile">Edward Choi</a><div class="links"><a href="#research">Research</a><a href="#experience">Experience</a><a href="assets/Edward-Choi-CV.pdf">CV ↗</a></div></div></nav>
+<nav aria-label="Main navigation"><div class="wrap nav"><a class="brand" href="#profile">Edward Choi</a><div class="links"><a href="#research">Research</a><a href="#projects">Projects</a><a href="assets/Edward-Choi-CV.pdf">CV ↗</a></div></div></nav>
 <main class="wrap">
 <header id="profile"><div><p class="label">Seoul National University</p><h1>Edward <span>(Minseok)</span> Choi</h1><p class="role">Electrical and Computer Engineering · B.S. candidate</p>
 <p class="intro">How can a robot tell where to grasp an object, or remember where it went? I study how robots use geometry, language, and memory to act in changing environments.</p>
 <p>I’m an undergraduate researcher at SNU’s Data Science &amp; Artificial Intelligence Lab, advised by Prof. Sungroh Yoon.</p>
 <div class="contact"><a class="button" download href="assets/Edward-Choi-CV.pdf">Download CV ↓</a><a href="mailto:ed1116@snu.ac.kr">Email</a><a href="https://github.com/ed1116">GitHub ↗</a><a href="https://www.linkedin.com/in/edward-minseok-choi/">LinkedIn ↗</a></div></div><img class="portrait" src="assets/edward-choi.webp" alt="Edward Choi" width="504" height="648"></header>
-<section id="research"><h2>Selected research</h2>
+<section id="research"><h2>Research Experience</h2>
 <article class="project"><div><p class="label">B.S. thesis · 2026</p><h3>Learned Resampling for Spatial Alignment in Vision-Language-Action Models</h3>
 <p>Precise manipulation depends on details such as the position of a drawer handle. I used learnable queries to compress dense 3D features and align them with the visual representations of a π₀.₅ robot policy during training.</p>
 <p>Across four LIBERO suites, average success rose from 91.0% to 94.8%. The resampler also trained 22% faster than fixed spatial alignment and used 12.9% less GPU memory.</p></div>
 <figure><a href="assets/drawer-grasp.webp" aria-label="Open the full-size drawer grasp comparison"><img src="assets/drawer-grasp.webp" alt="Before and after grasping a drawer handle. Wrist-camera views highlight where the resampler and baseline place the gripper."></a><figcaption>Drawer grasp in LIBERO-Spatial. Both policies receive the same task and seed. Red circles mark the gripper in the wrist views.</figcaption></figure></article>
-<article class="project"><div><p class="label">Computer Vision Lab · 2025</p><h3>When written numbers change what an image model draws</h3>
-<p>Under Prof. Bohyung Han, I tested whether a number requested as text changes how many objects a text-to-image model depicts. Interference was stronger when the written number was closer to the requested count.</p>
-<p>I also traced errors in the evaluation to the questions we asked and the way we parsed answers. Revising those steps raised two VQA models’ agreement with human object counts from the 60% range to over 80%.</p></div>
-<figure><div class="schematic"><p>“Draw three disks and write ‘4’.”</p><div class="spec"><div><small>Requested objects</small><strong aria-label="Three disks">● ● ●</strong></div><div><small>Requested text</small><strong>4</strong></div></div></div><figcaption>Illustrative prompt. Varying the numeral while holding the object count fixed isolates interference between the two instructions.</figcaption></figure></article>
-</section>
-<section id="experience"><h2>Other experience</h2>
-<div class="row"><p class="label">Research prototype</p><div><h3>Object memory for robot planning</h3><p>I combined recent video frames with a record of object locations and relationships. In offline replays of container swaps, the planner tracked the containers and selected the oracle subgoal at each decision point.</p></div></div>
-<div class="row"><p class="label">Course project · 2025</p><div><h3>Visual token compression</h3><p>I compared token selection, merging, and question-conditioned pruning under a fixed visual token budget, examining which methods preserved small details needed to answer questions about an image.</p></div></div>
-<div class="row"><p class="label">Research internship<br>2022 · 2024–2025</p><div><h3>Analog temperature sensor calibration</h3><p>At SNU’s Analog &amp; Mixed-Signal IC Design Lab, I measured sensor errors across temperature sweeps and tested a least-squares calibration that reduced average deviation over the endpoint method.</p></div></div>
-</section>
+<article class="row">
+  <p class="label">Research prototype</p>
+  <div><h3>Object-centric memory for robot planning</h3>
+    <p>After two containers swap places, how can a robot remember which one covers its target? I built a planner that reads four recent camera frames and maintains a record of objects, their locations, and which objects cover others. A separate decision step uses that record to choose the next subgoal. I evaluated subgoal choices offline against recorded demonstrations.</p>
+    <p><a href="https://github.com/ed1116/robomme_policy_learning/tree/main/examples/robomme/subgoal_prediction/object_memory">Planner implementation and tests ↗</a></p>
+  </div>
+</article>
+<article class="project">
+  <div><p class="label">SNU Computer Vision Lab · Research intern · Jul–Dec 2025</p>
+    <h3>Semantic interference in text-to-image models</h3>
+    <p>In Prof. Bohyung Han’s lab, I contributed to a team study of how image generators handle instructions about what to draw and what to write. I designed and ran object-count experiments and corrected prompting and answer-parsing errors in our visual question answering evaluation.</p>
+  </div>
+  <figure><img src="assets/divate-bananas.webp" loading="lazy" style="max-width:280px" alt="A sketch of two bananas with the words ‘3 bananas’ above them.">
+    <figcaption>The prompt asks for two bananas and the label “3 bananas.” Here the model satisfies both instructions. Image from the CVLab team’s DiVaTe supplement, Fig. 15(b), GPT-Image-1.</figcaption>
+  </figure>
+</article>
+<article class="row"><p class="label">Research internship · 2022, 2024–2025</p>
+  <div><h3>Analog temperature sensor calibration</h3><p>At SNU’s Analog &amp; Mixed-Signal IC Design Lab, I measured sensor errors across temperature sweeps and tested a least-squares calibration that reduced average deviation compared with an endpoint fit.</p></div>
+</article></section>
+<section id="projects"><h2>Selected Projects</h2>
+<article class="project">
+  <div><p class="label">Deep learning · Dec 2025</p><h3>Visual token compression for efficient vision-language models</h3>
+    <p>With a budget of 64 visual tokens, I compared ways to preserve the details needed to answer questions about an image. One configuration kept 58 high-norm tokens and pooled the remaining patches into six tokens. It answered 23 of 30 validation questions correctly.</p>
+    <p>Changing the preprocessing from center cropping to resizing changed which method worked best. For my final submission I selected diversity-based pruning with weak question conditioning.</p>
+  </div>
+  <figure><img src="assets/token-selection.webp" loading="lazy" alt="A book cover beside a visualization highlighting selected image patches."><figcaption>Original image and selected patches from a diversity-based pruning experiment. The book title spans several patches, making the choice of which ones to keep important for reading it.</figcaption></figure>
+</article>
+<article class="row"><p class="label">Computer architecture · 2025</p>
+  <div><h3>CPU and memory-system design in Verilog</h3><p>I implemented single-cycle, multi-cycle, and pipelined processors, then worked on caches and a DMA controller. For the pipeline, I traced dependencies across three stages to determine how long to stall a consumer instruction and when to flush instructions after a branch.</p></div>
+</article>
+<article class="row"><p class="label">Machine learning · Jun 2025</p>
+  <div><h3>Multivariate time series regression</h3><p>I compared XGBoost and a PyTorch Transformer on a modified electricity transformer temperature dataset, using lagged target values as inputs and evaluating how feature choices affected prediction.</p></div>
+</article>
+<article class="project">
+  <div><p class="label">Circuit design · Team of three · 2022</p><h3>Switchable audio equalizer</h3><p>Our team built a battery-powered equalizer with switchable high-pass and low-pass filters and demonstrated it with a speaker. I led the PCB layout in KiCad and helped select and solder components. We checked the filter response by comparing oscilloscope traces with LTspice simulations.</p></div>
+  <figure><img src="assets/equalizer.webp" loading="lazy" style="max-width:320px" alt="Battery-powered equalizer prototype with a wired circuit board and battery holder."><figcaption>The assembled prototype from our team’s final report.</figcaption></figure>
+</article></section>
 <footer><span>Edward (Minseok) Choi</span><a href="mailto:ed1116@snu.ac.kr">ed1116@snu.ac.kr</a></footer>
 </main></body></html>

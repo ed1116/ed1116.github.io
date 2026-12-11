@@ -5,3 +5,10 @@
 
 h2,.brand{font-family:system-ui,sans-serif;font-weight:650}
 @media(min-width:721px){h1{white-space:nowrap}}
+
+.figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}

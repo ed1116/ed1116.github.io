@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edward (Minseok) Choi · Seoul National University</title>
 <meta name="description" content="Edward Choi studies spatial representations, robot manipulation, and multimodal learning at Seoul National University.">
-<link rel="stylesheet" href="style.css?v=fd0540f">
+<link rel="stylesheet" href="style.css?v=project-figures">
 <style>
   /* Change this hex color to customize the page background. */
   :root { --paper: #e7f4ff; background-color: var(--paper); }
@@ -21,12 +21,14 @@
 <p>Precise manipulation depends on details such as the position of a drawer handle. I used learnable queries to compress dense 3D features and align them with the visual representations of a π₀.₅ robot policy during training.</p>
 <p>Across four LIBERO suites, average success rose from 91.0% to 94.8%. The resampler also trained 22% faster than fixed spatial alignment and used 12.9% less GPU memory.</p></div>
 <figure><a href="assets/drawer-grasp.webp" aria-label="Open the full-size drawer grasp comparison"><img src="assets/drawer-grasp.webp" alt="Before and after grasping a drawer handle. Wrist-camera views highlight where the resampler and baseline place the gripper."></a><figcaption>Drawer grasp in LIBERO-Spatial. Both policies receive the same task and seed. Red circles mark the gripper in the wrist views.</figcaption></figure></article>
-<article class="row">
-  <p class="label">Research prototype</p>
-  <div><h3>Object-centric memory for robot planning</h3>
-    <p>After two containers swap places, how can a robot remember which one covers its target? I built a planner that reads four recent camera frames and maintains a record of objects, their locations, and which objects cover others. A separate decision step uses that record to choose the next subgoal. I evaluated subgoal choices offline against recorded demonstrations.</p>
-    <p><a href="https://github.com/ed1116/robomme_policy_learning/tree/main/examples/robomme/subgoal_prediction/object_memory">Planner implementation and tests ↗</a></p>
+<article class="project">
+  <div><p class="label">Research prototype · Offline evaluation</p><h3>Object-centric memory for robot planning</h3>
+    <p>After two containers swap places, how can a robot remember which one covers its target? I built a planner that reads four recent camera frames and maintains persistent object identities, locations, and covering relations. A separate decision step uses that record to choose the next subgoal. I evaluated subgoal choices offline against recorded demonstrations.</p>
   </div>
+  <figure>
+    <a href="assets/robomme-object-memory.webp" aria-label="Open the RoboMME observation sequence"><img src="assets/robomme-object-memory.webp" loading="lazy" width="464" height="166" alt="Three saved RoboMME front-camera frames. Colored cubes are visible, then hidden beneath containers, and the containers move to new positions."></a>
+    <figcaption>Saved observations from a RoboMME sequence. The cubes are initially visible, become occluded by containers, and remain hidden as the containers move. These frames illustrate the object-tracking problem studied in my offline experiments.</figcaption>
+  </figure>
 </article>
 <article class="project">
   <div><p class="label">SNU Computer Vision Lab · Research intern · Jul–Dec 2025</p>
@@ -48,15 +50,27 @@
   </div>
   <figure><img src="assets/token-selection.webp" loading="lazy" alt="A book cover beside a visualization highlighting selected image patches."><figcaption>Original image and selected patches from a diversity-based pruning experiment. The book title spans several patches, making the choice of which ones to keep important for reading it.</figcaption></figure>
 </article>
-<article class="row"><p class="label">Computer architecture · 2025</p>
-  <div><h3>CPU and memory-system design in Verilog</h3><p>I implemented single-cycle, multi-cycle, and pipelined processors, then worked on caches and a DMA controller. For the pipeline, I traced dependencies across three stages to determine how long to stall a consumer instruction and when to flush instructions after a branch.</p><p>In my cache lab, both designs passed the testbench. Running the same 3,037 instructions took 8,185 cycles on the baseline CPU and 8,170 with caches. I examined how write-through stores and the six-cycle memory latency limited the gain.</p></div>
+<article class="project">
+  <div><p class="label">Computer architecture · 2025</p><h3>CPU and memory-system design in Verilog</h3>
+    <p>I implemented single-cycle, multi-cycle, and pipelined processors, then worked on caches and a DMA controller. For the pipeline, I traced dependencies across three stages to determine how long to stall a consumer instruction and when to flush instructions after a branch.</p>
+    <p>My cache-equipped processor passed the testbench and executed 3,037 instructions in 8,170 cycles. I used simulation waveforms to verify the write-through, write-no-allocate cache policy.</p>
+  </div>
+  <figure><a href="assets/cache-waveform.png" aria-label="Open the full-size Vivado simulation waveform"><img src="assets/cache-waveform.png" loading="lazy" width="1657" height="1013" alt="Vivado cache simulation waveform with green circles marking write hits and a blue circle marking a write miss."></a>
+    <figcaption>Cache write hits (green) and a write miss (blue) in the Vivado simulation. Click to inspect the signals.</figcaption>
+  </figure>
 </article>
 <article class="row"><p class="label">Machine learning · Jun 2025</p>
   <div><h3>Multivariate time series regression</h3><p>I compared XGBoost and a PyTorch Transformer on a modified electricity transformer temperature dataset, using lagged target values as inputs and evaluating how feature choices affected prediction.</p></div>
 </article>
 <article class="project">
   <div><p class="label">Circuit design · Team of three · 2022</p><h3>Switchable audio equalizer</h3><p>Our team built a battery-powered equalizer with switchable high-pass and low-pass filters and demonstrated it with a speaker. I led the PCB layout in KiCad and helped select and solder components. We checked the filter response by comparing oscilloscope traces with LTspice simulations.</p></div>
-  <figure><img src="assets/equalizer.webp" loading="lazy" style="max-width:320px" alt="Battery-powered equalizer prototype with a wired circuit board and battery holder."><figcaption>The assembled prototype from our team’s final report.</figcaption></figure>
+  <figure>
+    <div class="figure-pair">
+      <a href="assets/equalizer-kicad.webp" aria-label="Open the full-size KiCad PCB layout"><img src="assets/equalizer-kicad.webp" loading="lazy" width="674" height="783" alt="KiCad PCB layout with component footprints, routed traces, and two battery-holder footprints."></a>
+      <a href="assets/equalizer.webp" aria-label="Open the assembled equalizer photograph"><img src="assets/equalizer.webp" loading="lazy" width="378" height="480" alt="Battery-powered equalizer prototype with a wired circuit board and battery holders."></a>
+    </div>
+    <figcaption>KiCad PCB layout (left) and the assembled prototype (right), from our team’s final report.</figcaption>
+  </figure>
 </article></section>
 <footer><span>Edward (Minseok) Choi</span><a href="mailto:ed1116@snu.ac.kr">ed1116@snu.ac.kr</a></footer>
 </main></body></html>

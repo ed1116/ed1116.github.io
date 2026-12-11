@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edward (Minseok) Choi · Seoul National University</title>
 <meta name="description" content="Edward Choi studies spatial representations, robot manipulation, and multimodal learning at Seoul National University.">
-<link rel="stylesheet" href="style.css?v=project-figures">
+<link rel="stylesheet" href="style.css?v=project-grid">
 <style>
   /* Change this hex color to customize the page background. */
   :root { --paper: #e7f4ff; background-color: var(--paper); }
@@ -16,61 +16,82 @@
 <p class="intro">How can a robot tell where to grasp an object, or remember where it went? I study how robots use geometry, language, and memory to act in changing environments.</p>
 <p>I’m an undergraduate researcher at SNU’s Data Science &amp; Artificial Intelligence Lab, advised by Prof. Sungroh Yoon.</p>
 <div class="contact"><a class="button" download href="assets/Edward-Choi-CV.pdf">Download CV ↓</a><a href="mailto:ed1116@snu.ac.kr">Email</a><a href="https://github.com/ed1116">GitHub ↗</a><a href="https://www.linkedin.com/in/edward-minseok-choi/">LinkedIn ↗</a></div></div><img class="portrait" src="assets/edward-choi.webp" alt="Edward Choi" width="504" height="648"></header>
-<section id="research"><h2>Research Experience</h2>
-<article class="project"><div><p class="label">B.S. thesis · 2026</p><h3>Learned Resampling for Spatial Alignment in Vision-Language-Action Models</h3>
-<p>Precise manipulation depends on details such as the position of a drawer handle. I used learnable queries to compress dense 3D features and align them with the visual representations of a π₀.₅ robot policy during training.</p>
-<p>Across four LIBERO suites, average success rose from 91.0% to 94.8%. The resampler also trained 22% faster than fixed spatial alignment and used 12.9% less GPU memory.</p></div>
-<figure><a href="assets/drawer-grasp.webp" aria-label="Open the full-size drawer grasp comparison"><img src="assets/drawer-grasp.webp" alt="Before and after grasping a drawer handle. Wrist-camera views highlight where the resampler and baseline place the gripper."></a><figcaption>Drawer grasp in LIBERO-Spatial. Both policies receive the same task and seed. Red circles mark the gripper in the wrist views.</figcaption></figure></article>
-<article class="project">
-  <div><p class="label">Research prototype · Offline evaluation</p><h3>Object-centric memory for robot planning</h3>
-    <p>After two containers swap places, how can a robot remember which one covers its target? I built a planner that reads four recent camera frames and maintains persistent object identities, locations, and covering relations. A separate decision step uses that record to choose the next subgoal. I evaluated subgoal choices offline against recorded demonstrations.</p>
+<section id="research">
+  <h2>Research Experience</h2>
+  <div class="project-grid">
+    <article class="project">
+      <p class="label">B.S. thesis · 2026</p>
+      <h3>Learned Resampling for <span class="title-phrase">Spatial Alignment</span> <span class="thesis-title-ending title-phrase">in <span class="title-phrase">Vision-Language-Action Models</span></span></h3>
+      <p>I used learnable queries to align dense 3D features with π₀.₅. LIBERO success rose from 91.0% to 94.8%. Compared with fixed alignment, training was 22% faster and used 12.9% less GPU memory.</p>
+      <figure>
+        <a href="assets/learned-resampling-drawer-grasp.webp" aria-label="Open the full-size drawer grasp comparison"><img src="assets/learned-resampling-drawer-grasp.webp" loading="lazy" width="1182" height="588" alt="Before-and-after camera views show the π₀.₅ resampler grasping the drawer handle while the baseline misses it."></a>
+        <figcaption>Drawer grasp in LIBERO-Spatial using the same task and seed. Red circles mark the grippers in the wrist-camera views.</figcaption>
+      </figure>
+    </article>
+    <article class="project">
+      <p class="label">Research prototype · Offline evaluation</p>
+      <h3><span class="title-phrase">Object-centric memory for</span> <span class="title-phrase">robot planning</span></h3>
+      <p>I built a planner that uses four recent frames to track object identities, locations, and covering relations. I evaluated its subgoal choices offline on recorded RoboMME demonstrations.</p>
+      <figure>
+        <a href="assets/robomme-object-memory.webp" aria-label="Open the RoboMME observation sequence"><img src="assets/robomme-object-memory.webp" loading="lazy" width="464" height="166" alt="Three saved RoboMME front-camera frames. Colored cubes are visible, then hidden beneath containers, and the containers move to new positions."></a>
+        <figcaption>Three RoboMME frames show cubes hidden under containers that then change positions.</figcaption>
+      </figure>
+    </article>
+    <article class="project">
+      <p class="label">SNU Computer Vision Lab · Research intern · Jul–Dec 2025</p>
+      <h3>Semantic interference in<br><span class="title-phrase">text-to-image models</span></h3>
+      <p>In Prof. Bohyung Han’s lab, I designed and ran object-count experiments and fixed prompting and answer-parsing errors in the visual question answering evaluation.</p>
+      <figure class="figure-centered">
+        <img src="assets/divate-boxes.webp" loading="lazy" width="480" height="480" alt="A painting of nine colored boxes in a three-by-three grid with the label ‘9 BOXES’.">
+        <figcaption>GPT-Image-1 was asked for 8 boxes labeled “9 boxes” and drew nine. CVLab’s DiVaTe supplement, Fig. 15(a).</figcaption>
+      </figure>
+    </article>
+    <article class="project">
+      <p class="label">Research internship · 2022, 2024–2025</p>
+      <h3>Analog temperature <span class="title-phrase">sensor calibration</span></h3>
+      <p>At SNU’s Analog &amp; Mixed-Signal IC Design Lab, I measured sensor error across temperature sweeps and found that least-squares calibration reduced average deviation compared with an endpoint fit.</p>
+    </article>
   </div>
-  <figure>
-    <a href="assets/robomme-object-memory.webp" aria-label="Open the RoboMME observation sequence"><img src="assets/robomme-object-memory.webp" loading="lazy" width="464" height="166" alt="Three saved RoboMME front-camera frames. Colored cubes are visible, then hidden beneath containers, and the containers move to new positions."></a>
-    <figcaption>Saved observations from a RoboMME sequence. The cubes are initially visible, become occluded by containers, and remain hidden as the containers move. These frames illustrate the object-tracking problem studied in my offline experiments.</figcaption>
-  </figure>
-</article>
-<article class="project">
-  <div><p class="label">SNU Computer Vision Lab · Research intern · Jul–Dec 2025</p>
-    <h3>Semantic interference in text-to-image models</h3>
-    <p>In Prof. Bohyung Han’s lab, I contributed to a team study of how image generators handle instructions about what to draw and what to write. I designed and ran object-count experiments and corrected prompting and answer-parsing errors in our visual question answering evaluation.</p>
+</section>
+<section id="projects">
+  <h2>Selected Projects</h2>
+  <div class="project-grid">
+    <article class="project">
+      <p class="label">Deep learning · Dec 2025</p>
+      <h3><span class="title-phrase">Visual token compression</span> <span class="title-phrase">for efficient</span> <span class="title-phrase">vision-language models</span></h3>
+      <p>I compared methods for visual question answering under a 64-token budget. Keeping 58 high-norm tokens and pooling the rest into six answered 23 of 30 validation questions correctly.</p>
+      <figure>
+        <img src="assets/token-selection.webp" loading="lazy" width="720" height="388" alt="A book cover beside a visualization highlighting selected image patches.">
+        <figcaption>Book cover and patches selected by diversity-based pruning.</figcaption>
+      </figure>
+    </article>
+    <article class="project">
+      <p class="label">Computer architecture · 2025</p>
+      <h3>CPU and memory-system <span class="title-phrase">design in Verilog</span></h3>
+      <p>I implemented three processor architectures and worked on caches and DMA. The cache-equipped CPU passed the testbench, running 3,037 instructions in 8,170 cycles.</p>
+      <figure>
+        <a href="assets/cache-waveform.png" aria-label="Open the full-size Vivado simulation waveform"><img src="assets/cache-waveform.png" loading="lazy" width="1657" height="1013" alt="Vivado cache simulation waveform with green circles marking write hits and a blue circle marking a write miss."></a>
+        <figcaption>Cache write hits in green and a write miss in blue in Vivado.</figcaption>
+      </figure>
+    </article>
+    <article class="project">
+      <p class="label">Machine learning · Jun 2025</p>
+      <h3>Multivariate <span class="title-phrase">time series regression</span></h3>
+      <p>I compared XGBoost and a PyTorch Transformer for predicting electrical transformer temperatures and tested the effect of using lagged target values as inputs.</p>
+    </article>
+    <article class="project">
+      <p class="label">Circuit design · Team of three · 2022</p>
+      <h3>Switchable <span class="title-phrase">audio equalizer</span></h3>
+      <p>I led the KiCad PCB layout for a battery-powered equalizer with switchable high-pass and low-pass filters. We checked the filter response against LTspice simulations.</p>
+      <figure>
+        <div class="figure-pair">
+          <a href="assets/equalizer-kicad.webp" aria-label="Open the full-size KiCad PCB layout"><img src="assets/equalizer-kicad.webp" loading="lazy" width="674" height="783" alt="KiCad PCB layout with component footprints, routed traces, and two battery-holder footprints."></a>
+          <a href="assets/equalizer.webp" aria-label="Open the assembled equalizer photograph"><img src="assets/equalizer.webp" loading="lazy" width="378" height="480" alt="Battery-powered equalizer prototype with a wired circuit board and battery holders."></a>
+        </div>
+        <figcaption>KiCad PCB layout (left) and our assembled prototype (right).</figcaption>
+      </figure>
+    </article>
   </div>
-  <figure><img src="assets/divate-boxes.webp" loading="lazy" style="max-width:280px" alt="A painting of nine colored boxes in a three-by-three grid with the label ‘9 BOXES’.">
-    <figcaption>The prompt asks for 8 boxes with the label “9 boxes.” GPT-Image-1 draws nine boxes instead, matching the written numeral. Image from the CVLab team’s DiVaTe supplement, Fig. 15(a).</figcaption>
-  </figure>
-</article>
-<article class="row"><p class="label">Research internship · 2022, 2024–2025</p>
-  <div><h3>Analog temperature sensor calibration</h3><p>At SNU’s Analog &amp; Mixed-Signal IC Design Lab, I measured sensor errors across temperature sweeps and tested a least-squares calibration that reduced average deviation compared with an endpoint fit.</p></div>
-</article></section>
-<section id="projects"><h2>Selected Projects</h2>
-<article class="project">
-  <div><p class="label">Deep learning · Dec 2025</p><h3>Visual token compression for efficient vision-language models</h3>
-    <p>With a budget of 64 visual tokens, I compared ways to preserve the details needed to answer questions about an image. One configuration kept 58 high-norm tokens and pooled the remaining patches into six tokens. It answered 23 of 30 validation questions correctly.</p>
-    <p>Changing the preprocessing from center cropping to resizing changed which method worked best. For my final submission I selected diversity-based pruning with weak question conditioning.</p>
-  </div>
-  <figure><img src="assets/token-selection.webp" loading="lazy" alt="A book cover beside a visualization highlighting selected image patches."><figcaption>Original image and selected patches from a diversity-based pruning experiment. The book title spans several patches, making the choice of which ones to keep important for reading it.</figcaption></figure>
-</article>
-<article class="project">
-  <div><p class="label">Computer architecture · 2025</p><h3>CPU and memory-system design in Verilog</h3>
-    <p>I implemented single-cycle, multi-cycle, and pipelined processors, then worked on caches and a DMA controller. For the pipeline, I traced dependencies across three stages to determine how long to stall a consumer instruction and when to flush instructions after a branch.</p>
-    <p>My cache-equipped processor passed the testbench and executed 3,037 instructions in 8,170 cycles. I used simulation waveforms to verify the write-through, write-no-allocate cache policy.</p>
-  </div>
-  <figure><a href="assets/cache-waveform.png" aria-label="Open the full-size Vivado simulation waveform"><img src="assets/cache-waveform.png" loading="lazy" width="1657" height="1013" alt="Vivado cache simulation waveform with green circles marking write hits and a blue circle marking a write miss."></a>
-    <figcaption>Cache write hits (green) and a write miss (blue) in the Vivado simulation. Click to inspect the signals.</figcaption>
-  </figure>
-</article>
-<article class="row"><p class="label">Machine learning · Jun 2025</p>
-  <div><h3>Multivariate time series regression</h3><p>I compared XGBoost and a PyTorch Transformer on a modified electricity transformer temperature dataset, using lagged target values as inputs and evaluating how feature choices affected prediction.</p></div>
-</article>
-<article class="project">
-  <div><p class="label">Circuit design · Team of three · 2022</p><h3>Switchable audio equalizer</h3><p>Our team built a battery-powered equalizer with switchable high-pass and low-pass filters and demonstrated it with a speaker. I led the PCB layout in KiCad and helped select and solder components. We checked the filter response by comparing oscilloscope traces with LTspice simulations.</p></div>
-  <figure>
-    <div class="figure-pair">
-      <a href="assets/equalizer-kicad.webp" aria-label="Open the full-size KiCad PCB layout"><img src="assets/equalizer-kicad.webp" loading="lazy" width="674" height="783" alt="KiCad PCB layout with component footprints, routed traces, and two battery-holder footprints."></a>
-      <a href="assets/equalizer.webp" aria-label="Open the assembled equalizer photograph"><img src="assets/equalizer.webp" loading="lazy" width="378" height="480" alt="Battery-powered equalizer prototype with a wired circuit board and battery holders."></a>
-    </div>
-    <figcaption>KiCad PCB layout (left) and the assembled prototype (right), from our team’s final report.</figcaption>
-  </figure>
-</article></section>
+</section>
 <footer><span>Edward (Minseok) Choi</span><a href="mailto:ed1116@snu.ac.kr">ed1116@snu.ac.kr</a></footer>
 </main></body></html>

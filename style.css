@@ -55,6 +55,18 @@ h2,.brand{font-family:system-ui,sans-serif;font-weight:650}
   margin-right: auto;
 }
 
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .project {
+      display: grid;
+      /* Share the label, title, description, and figure rows with the adjacent card. */
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      align-items: start;
+    }
+  }
+}
+
 @media (max-width: 760px) {
   .project-grid {
     grid-template-columns: minmax(0, 1fr);

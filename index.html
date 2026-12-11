@@ -1,71 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edward (Minseok) Choi</title>
-  <meta name="description" content="Edward (Minseok) Choi, an electrical and computer engineering undergraduate at Seoul National University.">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #172630;
-      --muted: #475864;
-      --accent: #235964;
-      --rule: #d7e2e4;
-    }
-    body {
-      margin: 0;
-      background: #fbfcfd;
-      color: var(--ink);
-      font: 1rem/1.65 system-ui, sans-serif;
-    }
-    main {
-      box-sizing: border-box;
-      max-width: 48rem;
-      margin: 0 auto;
-      padding: clamp(2.75rem, 9vw, 6.5rem) 1.5rem 3rem;
-    }
-    h1, h3 { font-family: Georgia, serif; }
-    h1 {
-      margin: 0 0 .5rem;
-      font-size: clamp(2.1rem, 6vw, 3.45rem);
-      line-height: 1.12;
-      letter-spacing: -.035em;
-    }
-    .affiliation { margin: 0; color: var(--muted); }
-    section {
-      margin-top: 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--rule);
-    }
-    h2 {
-      margin: 0 0 .55rem;
-      color: var(--accent);
-      font-size: 1rem;
-    }
-    h3 {
-      margin: 0 0 .6rem;
-      font-size: 1.55rem;
-      line-height: 1.3;
-    }
-    section p { margin: 0; }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>Edward (Minseok) Choi</h1>
-      <p class="affiliation">Electrical and Computer Engineering undergraduate<br>Seoul National University</p>
-    </header>
-    <section aria-labelledby="interests">
-      <h2 id="interests">Research Interests</h2>
-      <p>Machine learning, computer vision, multimodal learning, reinforcement learning, and robotics. I am particularly interested in vision-language-action models, world models, and memory-augmented robot systems.</p>
-    </section>
-    <section aria-labelledby="thesis">
-      <h2 id="thesis">B.S. Thesis</h2>
-      <h3>Learned Resampling for Spatial Alignment in Vision-Language-Action Models</h3>
-      <p>I developed a learnable resampling module that replaces fixed bilinear downsampling to align 3D features with the internal visual representations of a robot policy. In LIBERO experiments with π₀.₅, the module improved average manipulation success over a 2D-only baseline and used less GPU memory while training faster than a prior spatial alignment approach.</p>
-    </section>
-  </main>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edward (Minseok) Choi · Seoul National University</title>
+<meta name="description" content="Edward Choi studies spatial representations, robot manipulation, and multimodal learning at Seoul National University.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#profile">Skip to profile</a>
+<nav aria-label="Main navigation"><div class="wrap nav"><a class="brand" href="#profile">Edward Choi</a><div class="links"><a href="#research">Research</a><a href="#experience">Experience</a><a href="assets/Edward-Choi-CV.pdf">CV ↗</a></div></div></nav>
+<main class="wrap">
+<header id="profile"><div><p class="label">Seoul National University</p><h1>Edward <span>(Minseok)</span> Choi</h1><p class="role">Electrical and Computer Engineering · B.S. candidate</p>
+<p class="intro">How can a robot tell where to grasp an object, or remember where it went? I study how robots use geometry, language, and memory to act in changing environments.</p>
+<p>I’m an undergraduate researcher at SNU’s Data Science &amp; Artificial Intelligence Lab, advised by Prof. Sungroh Yoon.</p>
+<div class="contact"><a class="button" download href="assets/Edward-Choi-CV.pdf">Download CV ↓</a><a href="mailto:ed1116@snu.ac.kr">Email</a><a href="https://github.com/ed1116">GitHub ↗</a><a href="https://www.linkedin.com/in/edward-minseok-choi/">LinkedIn ↗</a></div></div><img class="portrait" src="assets/edward-choi.webp" alt="Edward Choi" width="504" height="648"></header>
+<section id="research"><h2>Selected research</h2>
+<article class="project"><div><p class="label">B.S. thesis · 2026</p><h3>Learned Resampling for Spatial Alignment in Vision-Language-Action Models</h3>
+<p>Precise manipulation depends on details such as the position of a drawer handle. I used learnable queries to compress dense 3D features and align them with the visual representations of a π₀.₅ robot policy during training.</p>
+<p>Across four LIBERO suites, average success rose from 91.0% to 94.8%. The resampler also trained 22% faster than fixed spatial alignment and used 12.9% less GPU memory.</p></div>
+<figure><a href="assets/drawer-grasp.webp" aria-label="Open the full-size drawer grasp comparison"><img src="assets/drawer-grasp.webp" alt="Before and after grasping a drawer handle. Wrist-camera views highlight where the resampler and baseline place the gripper."></a><figcaption>Drawer grasp in LIBERO-Spatial. Both policies receive the same task and seed. Red circles mark the gripper in the wrist views.</figcaption></figure></article>
+<article class="project"><div><p class="label">Computer Vision Lab · 2025</p><h3>When written numbers change what an image model draws</h3>
+<p>Under Prof. Bohyung Han, I tested whether a number requested as text changes how many objects a text-to-image model depicts. Interference was stronger when the written number was closer to the requested count.</p>
+<p>I also traced errors in the evaluation to the questions we asked and the way we parsed answers. Revising those steps raised two VQA models’ agreement with human object counts from the 60% range to over 80%.</p></div>
+<figure><div class="schematic"><p>“Draw three disks and write ‘4’.”</p><div class="spec"><div><small>Requested objects</small><strong aria-label="Three disks">● ● ●</strong></div><div><small>Requested text</small><strong>4</strong></div></div></div><figcaption>Illustrative prompt. Varying the numeral while holding the object count fixed isolates interference between the two instructions.</figcaption></figure></article>
+</section>
+<section id="experience"><h2>Other experience</h2>
+<div class="row"><p class="label">Research prototype</p><div><h3>Object memory for robot planning</h3><p>I combined recent video frames with a record of object locations and relationships. In offline replays of container swaps, the planner tracked the containers and selected the oracle subgoal at each decision point.</p></div></div>
+<div class="row"><p class="label">Course project · 2025</p><div><h3>Visual token compression</h3><p>I compared token selection, merging, and question-conditioned pruning under a fixed visual token budget, examining which methods preserved small details needed to answer questions about an image.</p></div></div>
+<div class="row"><p class="label">Research internship<br>2022 · 2024–2025</p><div><h3>Analog temperature sensor calibration</h3><p>At SNU’s Analog &amp; Mixed-Signal IC Design Lab, I measured sensor errors across temperature sweeps and tested a least-squares calibration that reduced average deviation over the endpoint method.</p></div></div>
+</section>
+<footer><span>Edward (Minseok) Choi</span><a href="mailto:ed1116@snu.ac.kr">ed1116@snu.ac.kr</a></footer>
+</main></body></html>

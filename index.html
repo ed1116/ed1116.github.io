@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edward (Minseok) Choi · Seoul National University</title>
 <meta name="description" content="Edward Choi studies spatial representations, robot manipulation, and multimodal learning at Seoul National University.">
-<link rel="stylesheet" href="style.css?v=aligned-project-grid">
+<link rel="stylesheet" href="style.css?v=ett-project-figure">
 <style>
   /* Change this hex color to customize the page background. */
   :root { --paper: #e7f4ff; background-color: var(--paper); }
@@ -20,12 +20,12 @@
   <h2>Research Experience</h2>
   <div class="project-grid">
     <article class="project">
-      <p class="label">B.S. thesis · 2026</p>
+      <p class="label">B.S. thesis · 2026 · <a href="https://github.com/ed1116/openpi-SF-Hilo">GitHub ↗</a></p>
       <h3>Learned Resampling for <span class="title-phrase">Spatial Alignment</span> <span class="thesis-title-ending title-phrase">in <span class="title-phrase">Vision-Language-Action Models</span></span></h3>
-      <p>I used learnable queries to align dense 3D features with π₀.₅. LIBERO success rose from 91.0% to 94.8%. Compared with fixed alignment, training was 22% faster and used 12.9% less GPU memory.</p>
+      <p>I used learnable queries to align dense 3D features with π₀.₅. LIBERO success rose from 91.0% to 94.8%. Compared with fixed alignment, training throughput rose by 22.0% and GPU memory use fell by 12.9%.</p>
       <figure>
-        <a href="assets/learned-resampling-drawer-grasp.webp" aria-label="Open the full-size drawer grasp comparison"><img src="assets/learned-resampling-drawer-grasp.webp" loading="lazy" width="1182" height="588" alt="Before-and-after camera views show the π₀.₅ resampler grasping the drawer handle while the baseline misses it."></a>
-        <figcaption>Drawer grasp in LIBERO-Spatial using the same task and seed. Red circles mark the grippers in the wrist-camera views.</figcaption>
+        <a href="assets/learned-resampling-drawer-grasp.webp" aria-label="Open the full-size LIBERO-Spatial grasp comparison"><img src="assets/learned-resampling-drawer-grasp.webp" loading="lazy" width="1182" height="588" alt="Before-and-after views show π₀.₅-Resampler lifting a bowl from an open drawer while the baseline fails to grasp it."></a>
+        <figcaption>Matched LIBERO-Spatial rollouts for grasping a bowl inside a drawer. Red circles mark the grippers in the wrist-camera views.</figcaption>
       </figure>
     </article>
     <article class="project">
@@ -78,6 +78,10 @@
       <p class="label">Machine learning · Jun 2025</p>
       <h3>Multivariate <span class="title-phrase">time series regression</span></h3>
       <p>I compared XGBoost and a PyTorch Transformer for predicting electrical transformer temperatures and tested the effect of using lagged target values as inputs.</p>
+      <figure>
+        <a href="assets/ett-time-series.webp" aria-label="Open the full-size ETT time series plots"><img src="assets/ett-time-series.webp" loading="lazy" width="990" height="990" alt="Twelve ETT time series plots showing three calendar features, eight input signals, and the temperature target."></a>
+        <figcaption>A window of ETT data showing calendar features, input signals, and the temperature target.</figcaption>
+      </figure>
     </article>
     <article class="project">
       <p class="label">Circuit design · Team of three · 2022</p>

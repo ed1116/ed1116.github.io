@@ -7,6 +7,9 @@
 <style>
   /* Change this hex color to customize the page background. */
   :root { --paper: #e7f4ff; background-color: var(--paper); }
+  .thesis-links { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-size: 1rem; font-weight: 600; }
+  .thesis-links a { padding: 5px 0; }
+  .thesis-links span { color: var(--muted); font-weight: 400; }
 </style>
 </head><body>
 <a class="skip" href="#profile">Skip to profile</a>
@@ -20,8 +23,15 @@
   <h2>Research Experience</h2>
   <div class="project-grid">
     <article class="project">
-      <p class="label">B.S. thesis · 2026 · <a href="https://github.com/ed1116/openpi-SF-Hilo">GitHub ↗</a></p>
-      <h3>Learned Resampling for <span class="title-phrase">Spatial Alignment</span> <span class="thesis-title-ending title-phrase">in <span class="title-phrase">Vision-Language-Action Models</span></span></h3>
+      <p class="label">B.S. thesis · 2026</p>
+      <div>
+        <h3>Learned Resampling for <span class="title-phrase">Spatial Alignment</span> <span class="thesis-title-ending title-phrase">in <span class="title-phrase">Vision-Language-Action Models</span></span></h3>
+        <div class="thesis-links">
+          <a href="assets/learned-resampling.pdf" aria-label="Read the B.S. thesis (PDF)">paper</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://github.com/ed1116/openpi-SF-Hilo">Code</a>
+        </div>
+      </div>
       <p>I used learnable queries to align dense 3D features with π₀.₅. LIBERO success rose from 91.0% to 94.8%. Compared with fixed alignment, training throughput rose by 22.0% and GPU memory use fell by 12.9%.</p>
       <figure>
         <a href="assets/learned-resampling-drawer-grasp.webp" aria-label="Open the full-size LIBERO-Spatial grasp comparison"><img src="assets/learned-resampling-drawer-grasp.webp" loading="lazy" width="1182" height="588" alt="Before-and-after views show π₀.₅-Resampler lifting a bowl from an open drawer while the baseline fails to grasp it."></a>
